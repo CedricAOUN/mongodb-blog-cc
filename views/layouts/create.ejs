@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Clean Blog - Start Bootstrap Theme</title>
+        <link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+        <link href="https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800" rel="stylesheet" type="text/css" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="/css/styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <!-- Navigation-->
+        <%- include('nav') %>
+        <%- include('header', { headerImage: 'assets/img/contact-bg.jpg', headerTitle: 'Create Post', headerSubheading: 'Share your thoughts with the world.' }) %>
+        <!-- Main Content-->
+        <main class="mb-4">
+            <form id="createForm" data-sb-from-api-token="API_TOKEN" action="/posts/store" method="post" enctype="multipart/form-data" class="container px-1 d-flex flex-column gap-3 w-100">
+                <ul>
+                    <% errors.forEach(error => { %>
+                        <li class="text-danger"><%= error %></li>
+                    <% }) %>
+                </ul>
+                <div class="control-group">
+                    <label for="title">Title</label>
+                    <input class="form-control" id="title" name="title" type="text" placeholder="Enter your title..." data-sb-validations="required" value="<%= data.title || '' %>" />
+                    <div class="invalid-feedback" data-sb-feedback="title:required">A title is required.</div>
+                </div>
+                <div class="control-group">
+                    <label for="description">Description</label>
+                    <textarea class="form-control" id="description" name="description" placeholder="Enter your description here..." style="height: 12rem" data-sb-validations="required"><%= data.description || '' %></textarea>
+                    <div class="invalid-feedback" data-sb-feedback="description:required">Description is required.</div>
+                </div>
+                <div class="control-group">
+                    <label for="image">Image</label>
+                    <input class="form-control" id="image" name="image" type="file" />
+                </div>
+
+                <button class="btn btn-primary text-uppercase" id="submitButton" type="submit">Create</button>
+            </form>
+        </main>
+        <%- include('footer') %>
+    </body>
+</html>
